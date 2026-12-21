@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="O2RFlow performs one-shot robot imitation from human video on tasks involving deformable, articulated, and rigid objects." name="description"/>
+
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>O2RFlow | Object-to-Robot Flow for One-Shot Imitation</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet"/>
+  <link href="./static/css/bulma.min.css" rel="stylesheet"/>
+  <link href="./static/css/bulma-carousel.min.css" rel="stylesheet"/>
+
+  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
+  <link href="./static/css/index.css" rel="stylesheet"/>
+
+  <link href="./static/css/style.css" rel="stylesheet"/>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script defer src="./static/js/bulma-carousel.min.js"></script>
+  <script defer src="./static/js/carousel.js"></script>
+</head>
+<body>
+  <nav aria-label="main navigation" class="navbar" role="navigation">
+    <div class="navbar-brand">
+      <a aria-controls="project-menu" aria-expanded="false" aria-label="menu" class="navbar-burger" role="button" tabindex="0">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="navbar-menu" id="project-menu">
+      <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+        <a aria-label="O2RFlow home" class="navbar-item" href="#">
+          <span class="icon">
+            <i class="fas fa-home"></i>
+          </span>
+        </a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#Overview">Project</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#Overview">Overview</a>
+            <a class="navbar-item" href="#Results">Results</a>
+            <a class="navbar-item" href="#BibTeX">BibTeX</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">O2RFlow: Object-to-Robot Flow for Embodiment-Agnostic One-Shot Imitation from Human Video</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://pavanmantripragada.github.io/">Pavan Mantripragada</a>,</span>
+              <span class="author-block"><a>Tszyu Mickey Lin</a>,</span>
+              <span class="author-block"><a href="https://sehaj1singh.github.io/">Sehaj Singh</a>,</span>
+              <span class="author-block"><a href="https://robotics.umd.edu/clark/faculty/1168/Cornelia-Ferm%C3%BCller">Cornelia Fermüller</a>,</span>
+              <span class="author-block"><a href="https://scholar.google.com/citations?user=7QmEsOwAAAAJ&amp;hl=en">Yiannis Aloimonos</a></span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">University of Maryland, College Park</span>
+            </div>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- PDF Link. -->
+                <span class="link-block">
+                  <a aria-disabled="true" class="external-link button is-normal is-rounded is-dark" role="link">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a aria-disabled="true" class="external-link button is-normal is-rounded is-dark" role="link">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+
+                <!-- Code Link. -->
+                <span class="link-block">
+                  <a aria-disabled="true" class="external-link button is-normal is-rounded is-dark" role="link">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body pb-4">
+        <p class="subtitle has-text-centered mb-5"><strong>TL;DR:</strong> O2RFlow lets a robot imitate a task from a single human video, on rigid, articulated and deformable objects, in a new scene, on a robot it was never trained on, and generalizes beyond its training tasks.</p>
+        <img alt="O2RFlow transfers object motion from a single human demonstration into a new scene and predicts robot flow to execute the task with a new gripper." height="929" src="static/images/banner.svg" width="1800"/>
+
+      </div>
+    </div>
+  </section>
+  <section class="section pt-4">
+    <div class="container is-max-desktop">
+      <!-- Abstract. -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>One-shot imitation aims to teach a robot a task from a single human video. Existing methods either learn a robot-specific mapping to imitate the demonstration or assume the object moves rigidly with the hand. We address both issues in two steps. A flow transfer pipeline extracts the object motion from a human demonstration and carries it into a new scene with different objects, locations and distractors, which prior flow-based methods do not support. O2RFlow then predicts how the robot's surface should move to produce that object motion. Trained once on an existing robot dataset, O2RFlow performs one-shot imitation of tasks involving rigid, articulated and deformable objects on a robot absent from that dataset, and generalizes to an unseen task. We further show that predicting surface flow is more robust to a change of embodiment than predicting actions directly.</p>
+          </div>
+        </div>
+      </div>
+      <!--/ Abstract. -->
+      <!-- Paper video. -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3" id="Overview">Overview</h2>
+          <div class="publication-video">
+            <video src="static/videos/overview.mp4" controls playsinline loading="lazy" preload="metadata" aria-label="O2RFlow overview"></video>
+          </div>
+        </div>
+      </div>
+      <!--/ Paper video. -->
+    </div>
+  </section>
+  <section class="section pt-0">
+    <div class="container is-max-desktop project-media">
+      <h3 class="title is-4 has-text-centered">Single Human Demonstration</h3>
+      <div class="columns is-mobile is-centered">
+        <div class="column">
+          <figure>
+            <video aria-label="Place pepper over board, human demonstration with object flow" controls autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/place_demo_flow.mp4"></video>
+            <figcaption class="subtitle is-6 has-text-centered">Place pepper over board</figcaption>
+          </figure>
+        </div>
+        <div class="column">
+          <figure>
+            <video aria-label="Fold towel, human demonstration with object flow" controls autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/fold_demo_flow.mp4"></video>
+            <figcaption class="subtitle is-6 has-text-centered">Fold towel</figcaption>
+          </figure>
+        </div>
+      </div>
+      <h3 class="title is-4 has-text-centered">Flow transfer to New Scene</h3>
+      <div class="columns is-mobile is-centered">
+        <div class="column">
+          <figure>
+            <video aria-label="Place eraser in bin, transferred object flow" controls autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/place_transferred_flow.mp4"></video>
+            <figcaption class="subtitle is-6 has-text-centered">Place eraser in bin</figcaption>
+          </figure>
+        </div>
+        <div class="column">
+          <figure>
+            <video aria-label="Fold sock, transferred object flow" controls autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/fold_transferred_flow.mp4"></video>
+            <figcaption class="subtitle is-6 has-text-centered">Fold sock</figcaption>
+          </figure>
+        </div>
+      </div>
+      <h3 class="title is-4 has-text-centered">Robot Execution</h3>
+      <div class="columns is-mobile is-centered">
+        <div class="column">
+          <figure>
+            <video aria-label="Place eraser in bin, robot execution with predicted flow" controls autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/place_prop_exec.mp4"></video>
+            <figcaption class="subtitle is-6 has-text-centered">Place eraser in bin</figcaption>
+          </figure>
+        </div>
+        <div class="column">
+          <figure>
+            <video aria-label="Fold sock, robot execution with predicted flow" controls autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/fold_prop_exec.mp4"></video>
+            <figcaption class="subtitle is-6 has-text-centered">Fold sock</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-light is-small" aria-labelledby="examples-title">
+    <div class="hero-body">
+      <div class="container is-max-desktop project-media">
+        <h2 class="title is-3 has-text-centered mb-3" id="examples-title">Human Demonstrations and Robot Executions</h2>
+        <p class="demo-note">O2RFlow trained only on one robot, can be deployed on an unseen robot.</p>
+        <section aria-labelledby="place-title" class="block">
+          <h3 class="title is-4 has-text-centered mb-3" id="place-title">Place</h3>
+          <div class="execution-pair">
+            <div class="demonstration-column">
+              <h4 class="subtitle is-6 has-text-centered mb-2">Human demonstration</h4>
+              <video aria-label="Place human demonstration" controls autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/place_demo.mp4"></video>
+            </div>
+            <div class="has-text-grey execution-arrow" aria-hidden="true">
+              <span aria-hidden="true" class="icon"><i class="fas fa-arrow-right"></i></span>
+            </div>
+            <div class="execution-column">
+              <h4 class="subtitle is-6 has-text-centered mb-2">Robot executions</h4>
+              <div aria-label="Place robot executions" class="carousel results-carousel video-carousel execution-carousel" role="group">
+                <div class="item"><video aria-label="Place execution 4" autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/place4_exec.mp4"></video></div>
+                <div class="item"><video aria-label="Place execution 3" autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/place3_exec.mp4"></video></div>
+                <div class="item"><video aria-label="Place execution 2" autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/place2_exec.mp4"></video></div>
+                <div class="item"><video aria-label="Place execution 1" autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/place1_exec.mp4"></video></div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note">Our method is robust to changes and distractors in the test scene.</p>
+        </section>
+        <section aria-labelledby="fold-title" class="block">
+          <h3 class="title is-4 has-text-centered mb-3" id="fold-title">Fold</h3>
+          <div class="execution-pair">
+            <div class="demonstration-column">
+              <h4 class="subtitle is-6 has-text-centered mb-2">Human demonstration</h4>
+              <video aria-label="Fold human demonstration" controls autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/fold_demo.mp4"></video>
+            </div>
+            <div class="has-text-grey execution-arrow" aria-hidden="true">
+              <span aria-hidden="true" class="icon"><i class="fas fa-arrow-right"></i></span>
+            </div>
+            <div class="execution-column">
+              <h4 class="subtitle is-6 has-text-centered mb-2">Robot executions</h4>
+              <div aria-label="Fold robot executions" class="carousel results-carousel video-carousel execution-carousel" role="group">
+                <div class="item"><video aria-label="Fold execution 1" autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/fold1_exec.mp4"></video></div>
+                <div class="item"><video aria-label="Fold execution 2" autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/fold2_exec.mp4"></video></div>
+                <div class="item"><video aria-label="Fold execution 3" autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/fold3_exec.mp4"></video></div>
+                <div class="item"><video aria-label="Fold execution 4" autoplay loop muted playsinline loading="lazy" preload="metadata" src="static/videos/fold4_exec.mp4"></video></div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note">Our method can handle scenarios where the objects and their locations change between the human demonstration and the test scene.</p>
+        </section>
+        <div class="block">
+          <div class="seen-task-row">
+            <div class="seen-task-pair">
+              <h4 class="title is-5 mb-0">Open</h4>
+              <figure>
+                <figcaption class="subtitle is-6 mb-0">Human demo</figcaption>
+                <video aria-label="Open human demonstration" controls autoplay loop muted playsinline loading="lazy" poster="static/posters/open_demo.webp" preload="none" src="static/videos/open_demo.mp4"></video>
+              </figure>
+              <span class="seen-task-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+              <figure>
+                <figcaption class="subtitle is-6 mb-0">Robot execution</figcaption>
+                <video aria-label="Open robot execution" controls autoplay loop muted playsinline loading="lazy" poster="static/posters/open_exec.webp" preload="none" src="static/videos/open_exec.mp4"></video>
+              </figure>
+            </div>
+            <div class="seen-task-pair">
+              <h4 class="title is-5 mb-0">Close</h4>
+              <figure>
+                <figcaption class="subtitle is-6 mb-0">Human demo</figcaption>
+                <video aria-label="Close human demonstration" controls autoplay loop muted playsinline loading="lazy" poster="static/posters/close_demo.webp" preload="none" src="static/videos/close_demo.mp4"></video>
+              </figure>
+              <span class="seen-task-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+              <figure>
+                <figcaption class="subtitle is-6 mb-0">Robot execution</figcaption>
+                <video aria-label="Close robot execution" controls autoplay loop muted playsinline loading="lazy" poster="static/posters/close_exec.webp" preload="none" src="static/videos/close_exec.mp4"></video>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <section aria-labelledby="tasks-title" class="block">
+          <h3 class="title is-4 has-text-centered mb-3" id="tasks-title">Unseen Task Generalisation</h3>
+          <div class="task-reel">
+            <div class="carousel results-carousel video-carousel task-carousel" role="group" aria-labelledby="tasks-title">
+              <div class="item task-card">
+                <h4 class="task-name">Bend</h4>
+                <video aria-label="Bend human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/bend1_demo.webp" preload="none" src="static/videos/bend1_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Bend robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/bend1_exec.webp" preload="none" src="static/videos/bend1_exec.mp4"></video>
+              </div>
+              <div class="item task-card">
+                <h4 class="task-name">Bend</h4>
+                <video aria-label="Bend human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/bend2_demo.webp" preload="none" src="static/videos/bend2_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Bend robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/bend2_exec.webp" preload="none" src="static/videos/bend2_exec.mp4"></video>
+              </div>
+              <div class="item task-card">
+                <h4 class="task-name">Cover</h4>
+                <video aria-label="Cover human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/cover_demo.webp" preload="none" src="static/videos/cover_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Cover robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/cover_exec.webp" preload="none" src="static/videos/cover_exec.mp4"></video>
+              </div>
+              <div class="item task-card">
+                <h4 class="task-name">Flatten cloth</h4>
+                <video aria-label="Flatten cloth human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/flatten_cloth_demo.webp" preload="none" src="static/videos/flatten_cloth_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Flatten cloth robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/flatten_cloth_exec.webp" preload="none" src="static/videos/flatten_cloth_exec.mp4"></video>
+              </div>
+              <div class="item task-card">
+                <h4 class="task-name">Flatten rope</h4>
+                <video aria-label="Flatten rope human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/flatten_rope_demo.webp" preload="none" src="static/videos/flatten_rope_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Flatten rope robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/flatten_rope_exec.webp" preload="none" src="static/videos/flatten_rope_exec.mp4"></video>
+              </div>
+              <div class="item task-card">
+                <h4 class="task-name">Hang</h4>
+                <video aria-label="Hang human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/hang_demo.webp" preload="none" src="static/videos/hang_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Hang robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/hang_exec.webp" preload="none" src="static/videos/hang_exec.mp4"></video>
+              </div>
+              <div class="item task-card">
+                <h4 class="task-name">Push</h4>
+                <video aria-label="Push human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/push_demo.webp" preload="none" src="static/videos/push_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Push robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/push_exec.webp" preload="none" src="static/videos/push_exec.mp4"></video>
+              </div>
+              <div class="item task-card">
+                <h4 class="task-name">Stack</h4>
+                <video aria-label="Stack human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/stack_demo.webp" preload="none" src="static/videos/stack_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Stack robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/stack_exec.webp" preload="none" src="static/videos/stack_exec.mp4"></video>
+              </div>
+              <div class="item task-card">
+                <h4 class="task-name">Sweep</h4>
+                <video aria-label="Sweep human demonstration" autoplay loop muted playsinline loading="lazy" poster="static/posters/sweep_demo.webp" preload="none" src="static/videos/sweep_demo.mp4"></video>
+                <span class="task-flow-arrow icon has-text-grey" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                <video aria-label="Sweep robot execution" autoplay loop muted playsinline loading="lazy" poster="static/posters/sweep_exec.webp" preload="none" src="static/videos/sweep_exec.mp4"></video>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note">O2RFlow generalizes to tasks it has never seen, despite being trained on just six tasks: place, open, close, pour, wipe, and fold.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="Results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-4 has-text-centered">Baseline Comparisons</h3>
+          <div aria-label="Baseline comparisons table" class="table-scroll" role="region" tabindex="0">
+            <table class="results">
+              <caption><span><strong>Table 1.</strong> Success rates over 20 trials per task for one-shot imitation on a UR10 arm with a Robotiq 3F gripper, given a single human RGB-D demonstration. O2RFlow substantially outperforms existing one-shot imitation baselines, as well as flow-based methods that receive the same transferred flow as our method. Furthermore, O2RFlow generalizes to a stacking task unseen during training.</span></caption>
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">Input</th><th scope="col">Fold</th><th scope="col">Flatten</th><th scope="col">Place</th><th scope="col">Open</th><th scope="col">Stack</th><th class="avg" scope="col">Avg.</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">HRT1</th><td>hand traj.</td><td>0%</td><td>0%</td><td>55%</td><td>15%</td><td>10%</td><td class="avg">16%</td></tr>
+                <tr><th scope="row">SeeDo</th><td>VLM Plan</td><td>0%</td><td>0%</td><td>40%</td><td>15%</td><td>10%</td><td class="avg">13%</td></tr>
+                <tr><th scope="row">Im2Flow2Act</th><td>2D flow</td><td>25%</td><td>30%</td><td>55%</td><td>40%</td><td>5%</td><td class="avg">31%</td></tr>
+                <tr><th scope="row">Rigid executor</th><td>3D flow</td><td>10%</td><td>30%</td><td>80%</td><td>55%</td><td>25%</td><td class="avg">40%</td></tr>
+              </tbody>
+              <tbody class="ours">
+                <tr><th scope="row">O2RPose</th><td>3D flow</td><td>40%</td><td>30%</td><td>60%</td><td>40%</td><td>10%</td><td class="avg">44%</td></tr>
+                <tr class="best"><th scope="row">O2RFlow</th><td>3D flow</td><td>75%</td><td>55%</td><td>85%</td><td>80%</td><td>50%</td><td class="avg">69%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="ablation">
+            <img alt="Grouped bar chart comparing executor success rates on seen and unseen grippers" height="708" loading="lazy" src="static/images/ablation.svg" width="1200"/>
+            <figcaption><strong>Cross-gripper generalization.</strong> Success rates on Fold, Flatten and Place for three executors that receive the same transferred object flow, evaluated on the Robotiq 2F-85 gripper they were trained with and on a Robotiq 3F gripper never seen in training, 20 trials per task. O2RFlow leads on the seen gripper and stays almost unchanged on the unseen one, whereas Im2Flow2Act and O2RPose, which predict robot actions directly, lose roughly a third of their success rate. Predicting robot flow rather than actions is what makes the model transfer across embodiments.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="analysis-pairs">
+      <div class="analysis-pair">
+        <div class="analysis-copy content">
+          <h3 class="title is-4">Influence of Action Representation</h3>
+          <p>We analyze how predicting dense robot flow, rather than a gripper pose, influences the model's prediction error. O2RPose shares O2RFlow's architecture, inputs and training data but regresses the gripper pose directly, while O2RFlow predicts the displacement of N points on the gripper surface and recovers the pose from them by Kabsch alignment. Measured on held-out DROID clips, positional error and rotational error fall as N grows and level off around 64 points, which is the setting used in all our experiments. With as few as 8 points, flow already yields a lower positional error than direct regression, and at 64 points the error is less than half that of O2RPose for position and about a third lower for rotation. Dense surface flow is simply the easier quantity to learn from the same inputs.</p>
+        </div>
+        <figure class="analysis-figure">
+          <img alt="Position and rotation error versus the number of gripper surface points" height="172" loading="lazy" src="static/images/action_representation.svg" width="236"/>
+        </figure>
+      </div>
+      <div class="analysis-pair">
+        <figure class="analysis-figure">
+          <img alt="Examples of baseline failures and successful O2RFlow executions" height="708" loading="lazy" src="static/images/failure_cases.svg" width="992"/>
+        </figure>
+        <div class="analysis-copy content">
+          <h3 class="title is-4">Baseline Failure Modes</h3>
+          <p>Apart from the obvious failures of one-shot methods on deformable objects, which they are not designed for, they also fail when the scene changes. HRT1 relies on object pose estimation, which drifts when the object differs from the demonstrated one, so the gripper misses the eraser. SeeDo looks up objects by the names in its plan, and with no object by that name in the scene it grasps the box instead. The rigid executor derives the gripper motion by assuming the towel moves as a rigid body, which over-rotates the end-effector and leaves the fold incomplete. Our method matches objects by role rather than name, and learns the gripper motion from the object flow instead of deriving it under a rigidity assumption, so it succeeds in both cases.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>% BibTeX coming soon.</code></pre>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website adapts the <a href="https://nerfies.github.io/">Nerfies template</a>.
+              The adapted template is licensed under a
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
