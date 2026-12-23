@@ -28,7 +28,7 @@
      inkscape:window-width="1920"
      inkscape:window-height="1112"
      inkscape:window-x="-8"
-     inkscape:window-y="1342"
+     inkscape:window-y="-8"
      inkscape:window-maximized="1"
      inkscape:current-layer="svg414" />
   <defs
@@ -2102,38 +2102,31 @@
   </g>
   <path
      fill-rule="evenodd"
-     fill="rgb(17.999268%, 48.199463%, 76.899719%)"
+     fill="#2e7bc4"
      fill-opacity="1"
-     d="M 954.71875 554.898438 L 981.359375 554.898438 L 981.359375 387.210938 L 954.71875 387.210938 Z M 954.71875 554.898438 "
-     id="path231" />
+     d="m 954.71875,554.89844 h 26.64062 V 382.57503 h -26.64062 z m 0,0"
+     id="path231"
+     style="stroke-width:1.01373" />
   <g
-     fill="rgb(8.239746%, 37.298584%, 62.399292%)"
+     fill="#155f9f"
      fill-opacity="1"
-     id="g232">
+     id="g232"
+     transform="translate(0,-4.5)">
     <use
        xlink:href="#glyph-3-6"
-       x="952.78"
-       y="378.99"
+       x="952.78003"
+       y="378.98999"
        id="use232" />
   </g>
   <g
-     fill="rgb(8.239746%, 37.298584%, 62.399292%)"
+     fill="#155f9f"
      fill-opacity="1"
-     id="g233">
-    <use
-       xlink:href="#glyph-3-7"
-       x="961.4128"
-       y="378.99"
-       id="use233" />
-  </g>
-  <g
-     fill="rgb(8.239746%, 37.298584%, 62.399292%)"
-     fill-opacity="1"
-     id="g234">
+     id="g234"
+     transform="translate(0,-4.5)">
     <use
        xlink:href="#glyph-3-2"
-       x="970.7584"
-       y="378.99"
+       x="970.75842"
+       y="378.98999"
        id="use234" />
   </g>
   <path
@@ -3991,4 +3984,17 @@
      d="M 921.960938 102.128438 L 1127 102.128438 "
      transform="matrix(1, 0, 0, -1, 0, 708.48)"
      id="path414" />
+  <g
+     fill="#5f6673"
+     fill-opacity="1"
+     id="g199-9"
+     transform="translate(300.75,153.6375)"
+     style="fill:#155f9f;fill-opacity:1">
+    <use
+       xlink:href="#glyph-3-5"
+       x="660.53998"
+       y="220.84"
+       id="use199-4"
+       style="fill:#155f9f;fill-opacity:1" />
+  </g>
 </svg>
